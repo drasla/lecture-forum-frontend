@@ -1,5 +1,6 @@
 import axiosInstance from "../axiosInstance.ts";
 import type { User } from "../../types/user.type.ts";
+import type { AdminCreateUserInputType } from "../../schemas/admin/user/adminCreateUserSchema.ts";
 
 const fetchUserList = async (page: number, size: number): Promise<{
     page: number;
@@ -12,6 +13,12 @@ const fetchUserList = async (page: number, size: number): Promise<{
     return response.data.data;
 };
 
+const createUser = async (input: AdminCreateUserInputType): Promise<User> => {
+    const response = await axiosInstance.post("/admin/user/create", input);
+    return response.data.data;
+}
+
 export default {
     fetchUserList,
+    createUser,
 };
