@@ -23,18 +23,18 @@ function PostReply({ postId }: Props) {
     const [list, setList] = useState<Reply[]>([]);
     const [total, setTotal] = useState(0);
 
-    useEffect(() => {
-        const loadReplyList = async () => {
-            try {
-                const result = await replyApi.fetchReplyList(postId, page, SIZE);
-                setList(result.list);
-                setTotal(result.total);
-                setPage(result.page);
-            } catch (error) {
-                console.log(error);
-            }
-        };
+    const loadReplyList = async () => {
+        try {
+            const result = await replyApi.fetchReplyList(postId, page, SIZE);
+            setList(result.list);
+            setTotal(result.total);
+            setPage(result.page);
+        } catch (error) {
+            console.log(error);
+        }
+    };
 
+    useEffect(() => {
         loadReplyList().then(() => {});
     }, []);
 
@@ -45,7 +45,7 @@ function PostReply({ postId }: Props) {
                 댓글 <span className={"count"}>{total}</span>
             </ReplyTitle>
 
-            <ReplyForm postId={postId} />
+            <ReplyForm postId={postId} loadReplyList={loadReplyList} />
         </ReplyContainer>
     );
 }
