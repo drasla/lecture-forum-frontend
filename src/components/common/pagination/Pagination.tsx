@@ -87,7 +87,7 @@ const PageNumButton = styled.button<{ $isActive: boolean; $small?: boolean }>`
     padding: 0 3px;
     font-size: 11px;
     font-weight: 600;
-    border-radius: 6px;
+    border-radius: ${props => (props.$small ? "50%" : "6px")};
     cursor: pointer;
     transition: all 0.2s;
     border: ${props => (props.$isActive ? props.theme.color.primary : props.theme.color.divider)};
@@ -113,7 +113,7 @@ const ArrowButton = styled.button<{ $small?: boolean }>`
     padding: 0 3px;
     font-size: 11px;
     font-weight: 600;
-    border-radius: 6px;
+    border-radius: ${props => (props.$small ? "50%" : "6px")};
     cursor: pointer;
     transition: all 0.2s;
     border: 1px solid ${props => props.theme.color.divider};
